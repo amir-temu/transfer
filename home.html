@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Crypto Wallet - Transaction Alert</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Orbitron&display=swap');
+
+  body {
+    margin: 0;
+    font-family: 'Orbitron', monospace, sans-serif;
+    background: #000000;
+    color: #00ff00;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    user-select: none;
+  }
+
+  .container {
+    background: #111111;
+    border: 3px solid #00ff00;
+    padding: 30px;
+    width: 420px;
+    border-radius: 12px;
+    box-shadow: 0 0 15px #00ff00aa;
+    text-align: center;
+  }
+
+  h1 {
+    font-size: 1.8em;
+    margin-bottom: 10px;
+    color: #ff0000;
+    text-shadow: 0 0 6px #ff0000;
+  }
+
+  .alert {
+    background: #ff0000;
+    color: #fff;
+    font-weight: bold;
+    padding: 12px 20px;
+    margin: 15px 0;
+    border-radius: 6px;
+    box-shadow: 0 0 12px #ff0000;
+  }
+
+  .transaction {
+    font-size: 1.2em;
+    margin: 10px 0 20px 0;
+    letter-spacing: 0.04em;
+    word-break: break-word;
+  }
+
+  .address {
+    background: #222;
+    border: 1px solid #00ff00;
+    padding: 10px;
+    border-radius: 6px;
+    margin: 12px 0;
+    font-family: monospace;
+    font-size: 1.1em;
+    user-select: text;
+  }
+
+  button {
+    background: #00ff00;
+    color: #000;
+    font-weight: bold;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-size: 1em;
+    cursor: pointer;
+    box-shadow: 0 0 15px #00ff00aa;
+    transition: background-color 0.3s ease;
+  }
+
+  button:hover {
+    background: #00cc00;
+  }
+
+  .footer {
+    margin-top: 25px;
+    font-size: 0.9em;
+    color: #444;
+  }
+
+  /* Blinking cursor effect for urgency */
+  .blinking {
+    animation: blink 1.2s steps(2, start) infinite;
+  }
+
+  @keyframes blink {
+    to {
+      visibility: hidden;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <h1>⚠️ TRANSACTION ALERT ⚠️</h1>
+    <div class="alert blinking">UNAUTHORIZED BITCOIN TRANSFER DETECTED!</div>
+    <div class="transaction">
+      <strong>Amount Sent:</strong> 500,000 USD (≈ 13.5 BTC)
+    </div>
+    <div><strong>Destination Address:</strong></div>
+    <div class="address" id="address">1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa</div>
+    <button onclick="copyAddress()">Copy Address</button>
+    <div class="footer">Transaction sent to address located in <strong>Iran</strong>.</div>
+  </div>
+
+  <script>
+    function copyAddress() {
+      const address = document.getElementById('address').textContent;
+      navigator.clipboard.writeText(address).then(() => {
+        alert('Address copied to clipboard!');
+      }, () => {
+        alert('Failed to copy the address.');
+      });
+    }
+
+    // Random suspicious address generator (Bitcoin)
+    function generateAddress() {
+      const chars = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
+      let addr = '1';
+      for(let i = 0; i < 33; i++) {
+        addr += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      return addr;
+    }
+
+    document.getElementById('address').textContent = generateAddress();
+  </script>
+</body>
+</html>
